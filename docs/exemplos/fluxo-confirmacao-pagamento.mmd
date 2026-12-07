@@ -1,0 +1,20 @@
+---
+title: Confirmação de pagamento
+---
+sequenceDiagram
+  autonumber
+  participant PSP
+  participant API
+  participant DB as PostgreSQL
+  participant R as Relay da outbox
+  participant MQ as RabbitMQ
+  PSP->>API: POST /webhooks/psp (assinado)
+  API->>API: valida assinatura e idempotência
+  alt evento novo
+    API->>DB: atualiza cobrança + grava outbox (mesma transação)
+    API-->>PSP: 200
+    R->>DB: lê mensagens pendentes da outbox
+    R-)MQ: publica CobrancaPaga
+  else evento repetido
+    API-->>PSP: 200 (sem efeito)
+  end

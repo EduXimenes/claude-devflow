@@ -1,0 +1,26 @@
+---
+title: Contêineres — Gateway Pix
+---
+flowchart LR
+  lojista["👤 Lojista<br/><small>Pessoa</small>"]:::person
+  subgraph sistema["Gateway Pix"]
+    api["API<br/><small>.NET 10 / ASP.NET Core</small><br/>Recebe cobranças"]:::container
+    worker["Worker de webhooks<br/><small>.NET 10</small><br/>Entrega eventos com retry"]:::container
+    db[("PostgreSQL<br/><small>cobranças, ledger, outbox</small>")]:::db
+    mq[["RabbitMQ<br/><small>eventos de domínio</small>"]]:::queue
+  end
+  psp["PSP / banco<br/><small>sistema externo</small>"]:::external
+
+  lojista -- "cria cobrança [HTTPS/JSON]" --> api
+  api -- "grava [SQL]" --> db
+  api -- "publica via outbox [AMQP]" --> mq
+  mq -- "consome [AMQP]" --> worker
+  worker -- "POST assinado [HTTPS]" --> lojista
+  psp -- "notifica pagamento [HTTPS]" --> api
+
+  classDef person fill:#08427b,color:#fff,stroke:#052e56
+  classDef container fill:#1168bd,color:#fff,stroke:#0b4884
+  classDef db fill:#1168bd,color:#fff,stroke:#0b4884
+  classDef queue fill:#1168bd,color:#fff,stroke:#0b4884
+  classDef external fill:#999,color:#fff,stroke:#6b6b6b
+  style sistema fill:none,stroke:#0b4884,stroke-dasharray:5 5

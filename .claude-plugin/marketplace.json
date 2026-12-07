@@ -1,0 +1,14 @@
+{
+  "name": "edu-devflow",
+  "description": "Workflow de desenvolvimento assistido por IA do Edu: spec-driven, TDD, revisão independente e arquitetura com diagramas.",
+  "owner": {
+    "name": "Eduardo Ximenes"
+  },
+  "plugins": [
+    {
+      "name": "devflow",
+      "source": "./plugins/devflow",
+      "description": "Spec → plano → tarefas → TDD → revisão. Agentes de arquiteto, tech lead, QA e revisores; skills de feature, arquitetura (com imagem), ADR, failure drill e estudo."
+    }
+  ]
+}

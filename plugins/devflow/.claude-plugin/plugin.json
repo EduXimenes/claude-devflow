@@ -1,0 +1,10 @@
+{
+  "name": "devflow",
+  "description": "Workflow de desenvolvimento assistido por IA, agnóstico de stack: spec-driven development, TDD, revisão independente, arquitetura C4 com diagramas renderizados, ADRs, failure drills e modo estudo.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Eduardo Ximenes"
+  },
+  "license": "MIT",
+  "keywords": ["workflow", "spec-driven", "tdd", "architecture", "code-review", "adr"]
+}

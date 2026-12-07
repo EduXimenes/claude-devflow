@@ -1,0 +1,6 @@
+stateDiagram-v2
+  [*] --> Pendente
+  Pendente --> Paga: pagamento confirmado
+  Pendente --> Expirada: prazo vencido
+  Paga --> Devolvida: devolução
+  Expirada --> [*]
